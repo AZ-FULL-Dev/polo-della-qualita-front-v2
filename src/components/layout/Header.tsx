@@ -8,6 +8,7 @@ import { districtNavLinks } from "@/data/districts";
 const navLinks = [
   { label: "ENTRA NEL POLO", href: "/entra-nel-polo" },
   { label: "SCOPRI IL POLO", href: "/scopri-il-polo" },
+  { label: "FAQ", href: "/faq" },
   { label: "MAPPA", href: "/map" },
 ];
 

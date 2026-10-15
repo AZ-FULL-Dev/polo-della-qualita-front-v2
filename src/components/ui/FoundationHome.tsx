@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import ConsortiumOverview from "@/components/ui/ConsortiumOverview";
 import { districtFoundationContent, districtFoundationSectors } from "@/data/district-foundation-content";
 
 type ContentBlock =
@@ -338,12 +339,16 @@ export default function FoundationHome() {
             <DocumentButton href="#inizio" primary>
               Leggi il Documento
             </DocumentButton>
+            <DocumentButton href="#societa-consortile">La Società Consortile</DocumentButton>
+            <DocumentButton href="/faq">Informativa e FAQ</DocumentButton>
             <DocumentButton href="/scopri-il-polo">Scopri il Polo</DocumentButton>
             <DocumentButton href="/diventa-manager">Candidati come Manager di Distretto</DocumentButton>
             <DocumentButton href="/entra-nel-polo">Proponi il tuo business</DocumentButton>
           </div>
         </div>
       </section>
+
+      <ConsortiumOverview />
 
       {sections.slice(0, 5).map((section) => (
         <ContentSection key={section.title} section={section} />

@@ -8,7 +8,11 @@ export const metadata: Metadata = maintenanceMode
       description: "Il sito del Polo della Qualità è temporaneamente in manutenzione.",
       robots: { index: false, follow: false },
     }
-  : {};
+  : {
+      title: "Polo della Qualità | Documento Fondativo e Società Consortile",
+      description:
+        "Il progetto del Polo della Qualità: Documento Fondativo, Società Consortile, distretti e informazioni per i proprietari su adesione, servizi e costi comuni.",
+    };
 
 export default function Home() {
   if (maintenanceMode) {
