@@ -339,6 +339,13 @@ export default function FoundationHome() {
             <DocumentButton href="#inizio" primary>
               Leggi il Documento
             </DocumentButton>
+            <a
+              href="/documents/atto-costitutivo-statuto-scarl.pdf"
+              download="Atto-Costitutivo-e-Statuto-Polo-della-Qualita.pdf"
+              className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/35 px-5 py-3 text-center text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:border-[#c8a45d] hover:text-[#c8a45d]"
+            >
+              Scarica Atto Costitutivo (PDF)
+            </a>
             <DocumentButton href="#societa-consortile">La Società Consortile</DocumentButton>
             <DocumentButton href="/faq">Informativa e FAQ</DocumentButton>
             <DocumentButton href="/scopri-il-polo">Scopri il Polo</DocumentButton>
