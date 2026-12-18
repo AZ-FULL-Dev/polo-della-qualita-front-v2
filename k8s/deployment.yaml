@@ -27,7 +27,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: frontend
-          image: ghcr.io/az-full-dev/polo-della-qualita-front-v2:41446e55d15dbe43cc69444049a441a4552f4fa8
+          image: ghcr.io/az-full-dev/polo-della-qualita-front-v2:7e77dd7943e707f552dcd7cc0da0e4076a5def8a
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
