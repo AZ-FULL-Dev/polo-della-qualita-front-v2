@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: polo-sito-frontend
+  namespace: polo-sito-frontend
+data:
+  CRM_LEAD_ENDPOINT: REPLACE_WITH_CRM_ENDPOINT
+  PUBLIC_SITE_URL: https://REPLACE_WITH_SITE_DOMAIN
+  MONGODB_DATABASE: polo_della_qualita
+  MONGODB_CURRICULUM_COLLECTION: curricula
+  MONGODB_CURRICULUM_RETENTION_DAYS: "365"

@@ -37,6 +37,28 @@ Per impostazione predefinita i curriculum scadono dopo 365 giorni e MongoDB li e
 indice TTL. Imposta `MONGODB_CURRICULUM_RETENTION_DAYS=0` per conservarli senza scadenza oppure
 scegli un numero diverso di giorni in base alla policy privacy applicabile.
 
+## Deployment dichiarativo su K3s con Argo CD
+
+La directory `k8s/` contiene i manifest Kustomize nel namespace `polo-sito-frontend`. Configurare l'Application Argo CD `polo-sito-frontend` con source Git su questo repository, path `k8s`, revisione desiderata e destinazione al cluster K3s `vpsazfull`, namespace `polo-sito-frontend`. La sincronizzazione si avvia manualmente dalla UI Argo CD. La pipeline non accede al cluster e non richiede `KUBECONFIG`, `ARGOCD_SERVER` o `ARGOCD_AUTH_TOKEN`.
+
+### Prerequisiti infrastrutturali
+
+- Sostituire `REPLACE_WITH_SITE_DOMAIN` in `k8s/ingress.yaml` e `k8s/configmap.yaml` con il dominio assegnato e `REPLACE_WITH_CRM_ENDPOINT` con l'endpoint CRM reale.
+- Predisporre il ClusterIssuer cert-manager `letsencrypt-prod` (o adeguare l'annotazione Ingress al nome effettivo). Il DNS del dominio deve puntare al Traefik K3s e le porte HTTP/HTTPS devono raggiungerlo.
+- Installare External Secrets Operator con CRD `external-secrets.io/v1` e predisporre il `ClusterSecretStore` `vpsazfull-cluster-secret-store` con accesso OpenBao least-privilege al path `vpsazfull/applications/polo-sito-frontend/env`. In OpenBao aggiungere `MONGODB_URI` e `CRM_LEAD_AUTHORIZATION`.
+- Verificare che il MongoDB condiviso sia raggiungibile nel namespace `mongodb`; usare nella URI il servizio DNS interno corretto (ad esempio `<service>.mongodb.svc.cluster.local`) e predisporre database, utente e permessi.
+- Creare nel namespace `polo-sito-frontend` l'ImagePullSecret `ghcr-pull-secret` con credenziali GHCR di sola lettura (a meno che il package sia pubblico).
+- Consentire ad Argo CD di gestire risorse nel namespace indicato.
+
+Dominio pubblico, endpoint CRM e credenziali non sono definiti nel repository. Sostituire i segnaposto prima della sync. Le probe HTTP usano `/`; la startup probe concede fino a 150 secondi all'avvio.
+
+### Pubblicazione e sync
+
+`.github/workflows/container-publish.yml` parte sui push a `main` o manualmente. Pubblica l'immagine GHCR con tag SHA completo e aggiorna `k8s/deployment.yaml` con quel tag. Abilitare **Settings ? Actions ? General ? Workflow permissions ? Read and write permissions** affinché il workflow possa committare l'aggiornamento. Il nome immagine è `ghcr.io/<owner>/<repo>`; verificare che il cluster possa scaricare il package.
+
+Dopo che il commit col tag aggiornato è presente nella revisione monitorata, aprire la UI Argo CD, selezionare `polo-sito-frontend` e premere **Sync**. La pipeline non avvia la sincronizzazione.
+
+Validazione locale: `kustomize build k8s` dalla root del repository.
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

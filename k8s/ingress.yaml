@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: polo-sito-frontend
+  namespace: polo-sito-frontend
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - REPLACE_WITH_SITE_DOMAIN
+      secretName: polo-sito-frontend-tls
+  rules:
+    - host: REPLACE_WITH_SITE_DOMAIN
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: polo-sito-frontend
+                port:
+                  name: http
